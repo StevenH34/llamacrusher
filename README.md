@@ -4,6 +4,8 @@ A colour multi-effect for macOS. It has two distortion flavours (Mech and Tube),
 
 Formats are AU, VST3 and a standalone app. It builds for Apple Silicon (arm64) only. Intel Macs and hosts running under Rosetta are not supported. The minimum system is macOS 11.
 
+In Logic Pro, LlamaCrusher is a MIDI-controlled effect: load it in the instrument slot of a software instrument track, under AU MIDI-controlled Effects, and pick the audio to process from the plug-in window's Side Chain menu.
+
 ![LlamaCrusher](docs/screenshot.png)
 
 ## Where things are kept
@@ -68,20 +70,7 @@ Without extra setup, the bundles are ad-hoc signed and the installer is unsigned
    LLAMA_SIGN_IDENTITY="Developer ID Application: Your Name (TEAMID)" LLAMA_INSTALLER_IDENTITY="Developer ID Installer: Your Name (TEAMID)" LLAMA_NOTARY_PROFILE=llamacrusher-notary scripts/package.sh
    ```
 
-## Checking in real hosts
-
-The automated validators don't replace a session in a real DAW. Before a release, run through this list in Logic Pro (AU) and Ableton Live (VST3), on Apple Silicon. Hosts running under Rosetta are not supported.
-
-- [ ] The plug-in scans and appears as LlamaCrusher by StevenH34, under Distortion / Effect.
-- [ ] Audio passes through and each module audibly does something. Master Off is a clean bypass.
-- [ ] Automating Cutoff and Amount produces no zipper noise. Host bypass works.
-- [ ] Switching factory programs from the host's preset menu and from the plug-in's ◀ ▶ gives the same results.
-- [ ] Saving the session, closing it and reopening it restores parameters, the current program, renamed programs, MIDI mappings and window size.
-- [ ] MIDI Learn: right-click a knob, choose MIDI Learn, move a controller, and the knob follows it. (In Live, route a MIDI track to the plug-in.) A new instance, or a new project, starts with no mappings.
-- [ ] At 150% and 250% zoom, the preset menu's Programs list and the knob menus open at normal size, in one column, with every item visible and clickable.
-- [ ] Load/Save Preset and Bank round-trip. A legacy CamelCrusher bank imports.
-- [ ] Resizing the editor keeps the controls crisp, and it reopens at the same size.
-- [ ] CPU stays low at 44.1–192 kHz, and nothing glitches at 32 and 2048 sample buffers.
+Before a release, also run through the [checks in real hosts](docs/RELEASING.md).
 
 ## Origins
 
