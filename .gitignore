@@ -1,0 +1,16 @@
+build/
+build-*/
+cmake-build-*/
+compile_commands.json
+.cache/
+.DS_Store
+
+# Camel Audio reference material never belongs in this repo
+*.dmg
+*.fxb
+*.fxp
+!tests/fixtures/**/*.fxp
+reference/
+build-release/
+build-release.*.log
+dist/

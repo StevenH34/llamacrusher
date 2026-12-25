@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<installer-gui-script minSpecVersion="2">
+    <title>LlamaCrusher @VERSION@</title>
+    <organization>io.github.stevenh34</organization>
+    <welcome file="welcome.html" mime-type="text/html"/>
+    <options customize="allow" require-scripts="false" hostArchitectures="arm64"/>
+    <volume-check>
+        <allowed-os-versions>
+            <os-version min="11.0"/>
+        </allowed-os-versions>
+    </volume-check>
+    <domains enable_localSystem="true"/>
+
+    <choices-outline>
+        <line choice="au"/>
+        <line choice="vst3"/>
+        <line choice="app"/>
+    </choices-outline>
+
+    <choice id="au" title="Audio Unit" description="LlamaCrusher.component for Logic Pro, GarageBand and other AU hosts.">
+        <pkg-ref id="io.github.stevenh34.llamacrusher.au"/>
+    </choice>
+    <choice id="vst3" title="VST3" description="LlamaCrusher.vst3 for VST3 hosts such as Ableton Live.">
+        <pkg-ref id="io.github.stevenh34.llamacrusher.vst3"/>
+    </choice>
+    <choice id="app" title="Standalone app" description="LlamaCrusher.app in /Applications." start_selected="true">
+        <pkg-ref id="io.github.stevenh34.llamacrusher.app"/>
+    </choice>
+
+    <pkg-ref id="io.github.stevenh34.llamacrusher.au" version="@VERSION@">LlamaCrusher-au.pkg</pkg-ref>
+    <pkg-ref id="io.github.stevenh34.llamacrusher.vst3" version="@VERSION@">LlamaCrusher-vst3.pkg</pkg-ref>
+    <pkg-ref id="io.github.stevenh34.llamacrusher.app" version="@VERSION@">LlamaCrusher-app.pkg</pkg-ref>
+</installer-gui-script>
